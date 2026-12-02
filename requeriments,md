@@ -1,0 +1,798 @@
+# SMART TECH STORE
+## Documento de Requerimientos del Sistema
+
+**Nombre del proyecto:** SMART TECH STORE  
+**Tipo de proyecto:** Sitio web comercial / Catálogo de productos tecnológicos  
+**Versión:** 1.0  
+**Estado:** Planificación y desarrollo  
+**Idioma principal:** Español  
+**País de operación:** El Salvador  
+
+---
+
+# 1. Descripción general del proyecto
+
+SMART TECH STORE es un sitio web comercial destinado a la presentación y promoción de productos tecnológicos. Su objetivo principal es permitir que los clientes consulten el catálogo de productos, conozcan sus características y precios, agreguen artículos a un carrito de compras y envíen sus pedidos directamente al número comercial de WhatsApp de la tienda.
+
+El sistema no implementará inicialmente una base de datos ni un sistema de pagos en línea. Los pedidos se gestionarán mediante WhatsApp, donde el cliente podrá coordinar directamente con el establecimiento los detalles de su compra.
+
+El proyecto deberá desarrollarse utilizando una arquitectura modular, segura, optimizada y escalable, permitiendo incorporar posteriormente un backend, una API privada y una base de datos sin necesidad de reconstruir completamente la aplicación.
+
+# 2. Objetivos del proyecto
+
+## 2.1. Objetivo general
+
+Desarrollar un sitio web moderno, responsivo, seguro y optimizado para motores de búsqueda que permita a SMART TECH STORE presentar sus productos tecnológicos y facilitar el proceso de compra mediante la integración con WhatsApp.
+
+## 2.2. Objetivos específicos
+
+- Presentar un catálogo organizado de productos tecnológicos.
+- Facilitar la búsqueda y consulta de productos.
+- Permitir agregar, eliminar y modificar productos dentro de un carrito.
+- Calcular automáticamente subtotales y totales.
+- Generar mensajes de pedidos automáticamente para WhatsApp.
+- Garantizar una experiencia de usuario adecuada en dispositivos móviles, tablets y computadoras.
+- Implementar buenas prácticas de SEO técnico.
+- Aplicar medidas de seguridad para reducir vulnerabilidades.
+- Mantener una arquitectura modular y preparada para futuras ampliaciones.
+- Garantizar un buen rendimiento y tiempos de carga reducidos.
+
+# 3. Alcance del sistema
+
+## 3.1. Funcionalidades incluidas
+
+El proyecto deberá incluir:
+
+- Página de inicio.
+- Catálogo de productos.
+- Categorías de productos.
+- Búsqueda de productos.
+- Filtros y ordenamiento.
+- Página individual de productos.
+- Carrito de compras.
+- Persistencia del carrito mediante almacenamiento local.
+- Integración con WhatsApp.
+- Información de contacto.
+- Diseño responsivo.
+- Optimización SEO.
+- Optimización de rendimiento.
+- Configuración de seguridad.
+- Página personalizada de error 404.
+
+## 3.2. Funcionalidades excluidas inicialmente
+
+Las siguientes funcionalidades no formarán parte de la primera versión:
+
+- Registro e inicio de sesión de usuarios.
+- Panel administrativo.
+- Base de datos.
+- Gestión automática de inventario.
+- Pasarelas de pago.
+- Procesamiento de tarjetas bancarias.
+- Historial de pedidos.
+- Gestión de clientes.
+- Sistema de facturación.
+- API propia de backend.
+
+La arquitectura deberá permitir incorporar estas funcionalidades en futuras versiones.
+
+# 4. Identidad visual y diseño
+
+El diseño del sitio web deberá mantener coherencia con la identidad visual proporcionada por SMART TECH STORE.
+
+## 4.1. Identidad gráfica
+
+Se utilizará como referencia el logotipo proporcionado por el establecimiento.
+
+Paleta visual recomendada:
+
+- Negro: color principal de fondo.
+- Dorado: color de identidad y elementos destacados.
+- Blanco: textos principales.
+- Gris: textos secundarios y elementos complementarios.
+
+## 4.2. Características del diseño
+
+- Apariencia moderna y tecnológica.
+- Diseño limpio y profesional.
+- Navegación intuitiva.
+- Jerarquía visual clara.
+- Tarjetas de productos uniformes.
+- Botones con estados visuales.
+- Transiciones y animaciones moderadas.
+- Evitar elementos visuales innecesarios.
+- Mantener consistencia en tipografías, colores, márgenes y espaciados.
+
+El diseño deberá priorizar la usabilidad y legibilidad antes que los efectos visuales.
+
+# 5. Requerimientos funcionales
+
+## RF-01. Página de inicio
+
+El sistema deberá disponer de una página principal que presente la identidad y los productos de SMART TECH STORE.
+
+Deberá incluir:
+
+- Logotipo.
+- Barra de navegación.
+- Banner principal.
+- Presentación de la tienda.
+- Categorías principales.
+- Productos destacados.
+- Productos recientes o promocionados, cuando existan.
+- Acceso al catálogo.
+- Acceso al carrito.
+- Acceso directo a WhatsApp.
+- Información de contacto.
+- Pie de página.
+
+## RF-02. Catálogo de productos
+
+El sistema deberá permitir visualizar los productos disponibles.
+
+Cada producto deberá contener:
+
+- Identificador único.
+- Nombre.
+- Descripción.
+- Precio.
+- Imagen principal.
+- Imágenes adicionales, cuando existan.
+- Categoría.
+- Disponibilidad.
+- Características técnicas, cuando correspondan.
+- Indicador de producto destacado, cuando corresponda.
+
+El catálogo inicial contemplará las siguientes categorías:
+
+- iPhone.
+- Celulares.
+- PlayStation 5.
+- Laptops.
+- Accesorios.
+- Otros productos tecnológicos.
+
+Las categorías deberán poder ampliarse sin modificar la estructura general de la aplicación.
+
+## RF-03. Detalle individual del producto
+
+Cada producto deberá contar con una vista individual que permita consultar su información.
+
+Deberá incluir:
+
+- Nombre del producto.
+- Galería de imágenes.
+- Precio.
+- Descripción.
+- Características técnicas.
+- Disponibilidad.
+- Selector de cantidad.
+- Botón para agregar al carrito.
+- Productos relacionados, cuando corresponda.
+
+Cada producto deberá tener una dirección URL propia, descriptiva y amigable para SEO.
+
+## RF-04. Búsqueda de productos
+
+El sistema deberá incluir un buscador que permita localizar productos mediante su nombre.
+
+Características:
+
+- Búsqueda por coincidencia de texto.
+- Búsqueda sin distinción entre mayúsculas y minúsculas.
+- Mensaje cuando no existan resultados.
+- Actualización de resultados sin recargar innecesariamente la página.
+
+## RF-05. Filtros y ordenamiento
+
+El catálogo deberá permitir:
+
+- Filtrar por categoría.
+- Ordenar por precio ascendente.
+- Ordenar por precio descendente.
+- Ordenar alfabéticamente.
+- Mostrar productos destacados.
+- Restablecer filtros.
+
+## RF-06. Carrito de compras
+
+El sistema deberá disponer de un carrito interactivo.
+
+Funciones obligatorias:
+
+- Agregar productos.
+- Eliminar productos.
+- Modificar cantidades.
+- Mostrar el precio unitario.
+- Calcular subtotales.
+- Calcular el total general.
+- Mostrar la cantidad total de artículos.
+- Vaciar el carrito.
+- Detectar cantidades inválidas.
+- Evitar cantidades iguales o inferiores a cero.
+
+El carrito deberá actualizarse automáticamente cuando el usuario realice modificaciones.
+
+## RF-07. Persistencia del carrito
+
+El carrito deberá utilizar `localStorage` para conservar su contenido.
+
+Requisitos:
+
+- Mantener los productos al actualizar la página.
+- Recuperar el contenido al regresar al sitio.
+- Validar los datos recuperados.
+- Manejar errores de almacenamiento.
+- Evitar que datos manipulados provoquen errores en la aplicación.
+
+Los precios oficiales deberán obtenerse del catálogo de productos y no confiarse a los valores almacenados por el navegador.
+
+## RF-08. Integración con WhatsApp
+
+El sistema deberá permitir enviar el contenido del carrito a un número comercial de WhatsApp.
+
+Funcionamiento:
+
+1. El usuario agrega productos al carrito.
+2. El usuario verifica las cantidades y el total.
+3. Presiona el botón de finalizar pedido.
+4. El sistema obtiene los productos seleccionados.
+5. Construye automáticamente un mensaje organizado.
+6. Codifica correctamente el mensaje para una URL.
+7. Abre WhatsApp mediante el mecanismo oficial Click to Chat.
+8. El cliente revisa y envía el mensaje.
+
+El mensaje deberá contener:
+
+- Nombre de la tienda.
+- Nombre de cada producto.
+- Cantidad.
+- Precio unitario.
+- Subtotal por producto.
+- Total general.
+- Mensaje de solicitud de compra.
+
+No se utilizará WhatsApp Business API ni servicios externos de mensajería para esta primera versión.
+
+El número comercial deberá mantenerse en un archivo de configuración independiente.
+
+**Importante:** El sistema no deberá afirmar que un pedido fue recibido o confirmado automáticamente. La apertura de WhatsApp únicamente prepara el mensaje; el envío requiere una acción del cliente.
+
+## RF-09. Información de contacto
+
+El sitio deberá disponer de una sección de contacto que presente:
+
+- Número comercial de WhatsApp.
+- Redes sociales.
+- Dirección del establecimiento, cuando corresponda.
+- Horarios de atención.
+- Información general de la tienda.
+
+## RF-10. Productos sin disponibilidad
+
+Los productos agotados deberán identificarse claramente.
+
+El sistema deberá evitar que se agreguen al carrito productos marcados como no disponibles.
+
+La disponibilidad inicial será administrada mediante los datos estáticos del catálogo.
+
+# 6. Requerimientos no funcionales
+
+## RNF-01. Responsividad
+
+El sitio deberá adaptarse correctamente a diferentes tamaños de pantalla.
+
+Se implementará una estrategia Mobile First.
+
+Resoluciones mínimas de prueba:
+
+| Dispositivo | Resolución |
+|---|---|
+| Móvil pequeño | 320 px |
+| Móvil estándar | 375 px |
+| Móvil grande | 430 px |
+| Tablet | 768 px |
+| Laptop | 1366 px |
+| Escritorio | 1920 px |
+
+Requisitos:
+
+- No permitir desbordamiento horizontal.
+- Evitar elementos superpuestos.
+- Evitar textos cortados.
+- Adaptar imágenes y tarjetas.
+- Adaptar la navegación.
+- Adaptar el carrito.
+- Mantener botones accesibles.
+- Utilizar CSS Grid y Flexbox.
+- Utilizar unidades relativas cuando corresponda.
+- Evitar dimensiones rígidas innecesarias.
+
+La responsividad deberá probarse en las resoluciones establecidas y en diferentes navegadores.
+
+## RNF-02. Rendimiento
+
+El sitio deberá estar optimizado para ofrecer tiempos de carga reducidos.
+
+Requisitos:
+
+- Optimización de imágenes.
+- Uso de formatos WebP o AVIF cuando sea posible.
+- Implementación de Lazy Loading.
+- Minificación de CSS y JavaScript en producción.
+- Evitar dependencias innecesarias.
+- Carga eficiente de fuentes.
+- Evitar scripts que bloqueen el renderizado.
+- Reducir solicitudes externas.
+- Optimizar el contenido visible inicialmente.
+
+Se utilizará Google Lighthouse para evaluar el rendimiento.
+
+Como objetivos iniciales se buscará:
+
+- Performance: 90 o superior.
+- Accessibility: 95 o superior.
+- Best Practices: 95 o superior.
+- SEO: 95 o superior.
+
+Estos valores son objetivos de calidad y deberán evaluarse en condiciones de prueba documentadas.
+
+## RNF-03. Compatibilidad
+
+El sitio deberá funcionar correctamente en:
+
+- Google Chrome.
+- Microsoft Edge.
+- Mozilla Firefox.
+- Safari.
+- Navegadores móviles modernos.
+
+Se deberá evitar el uso de características experimentales sin alternativas compatibles.
+
+## RNF-04. Accesibilidad
+
+Se deberán aplicar buenas prácticas de accesibilidad web.
+
+Requisitos:
+
+- HTML semántico.
+- Contraste adecuado entre texto y fondo.
+- Textos alternativos para imágenes.
+- Etiquetas descriptivas en controles.
+- Navegación mediante teclado.
+- Estados visibles de enfoque.
+- Formularios correctamente etiquetados.
+- Jerarquía lógica de encabezados.
+- Respeto por las preferencias de movimiento reducido.
+
+Se utilizará WCAG 2.2 nivel AA como referencia de accesibilidad.
+
+# 7. Requerimientos SEO
+
+El sitio deberá implementar buenas prácticas de posicionamiento orgánico.
+
+## SEO técnico
+
+- HTML5 semántico.
+- Título único por página.
+- Meta description individual.
+- Jerarquía correcta de encabezados.
+- URLs descriptivas.
+- Etiquetas canonical.
+- Archivo robots.txt.
+- Archivo sitemap.xml.
+- Configuración de idioma español.
+- Etiquetas Open Graph.
+- Favicon.
+- Imágenes con atributos ALT.
+- Enlaces internos correctamente estructurados.
+- Redirecciones apropiadas cuando correspondan.
+- Páginas indexables correctamente configuradas.
+
+## SEO de productos
+
+Cada producto deberá contar con:
+
+- Nombre descriptivo.
+- Descripción original.
+- Precio visible.
+- Imagen optimizada.
+- Información de disponibilidad.
+- URL individual.
+- Metadatos propios.
+
+Se implementarán datos estructurados Schema.org cuando corresponda, utilizando tipos como Product y Offer.
+
+Los datos estructurados deberán coincidir con la información realmente visible en la página.
+
+## SEO y posicionamiento local
+
+Cuando se disponga de la información comercial, se deberá incluir:
+
+- Nombre comercial.
+- Dirección.
+- Número de contacto.
+- Horarios.
+- Información de ubicación.
+- Enlaces a perfiles comerciales.
+
+Se preparará el sitio para su registro y seguimiento mediante Google Search Console.
+
+No se garantizarán posiciones específicas en los resultados de búsqueda, ya que dependen de múltiples factores externos.
+
+# 8. Seguridad
+
+La seguridad deberá considerarse desde el inicio del desarrollo.
+
+Ningún sistema puede garantizar protección absoluta contra todos los ataques. Sin embargo, se deberán aplicar medidas preventivas para reducir la superficie de ataque.
+
+## RNF-05. Seguridad del frontend
+
+- No incluir contraseñas ni credenciales privadas en JavaScript.
+- No exponer tokens secretos.
+- No incorporar claves privadas de servicios externos.
+- Evitar la ejecución de código dinámico no confiable.
+- No insertar HTML proporcionado por usuarios sin sanitización.
+- Validar los datos recibidos desde localStorage.
+- Evitar dependencias vulnerables.
+- Mantener las librerías actualizadas.
+- Utilizar HTTPS en producción.
+- No almacenar información bancaria ni sensible.
+
+## RNF-06. Seguridad del servidor y hosting
+
+- Configurar HTTPS.
+- Configurar encabezados HTTP de seguridad.
+- Implementar Content Security Policy.
+- Configurar X-Content-Type-Options.
+- Configurar Referrer-Policy.
+- Configurar protección contra la incrustación no autorizada mediante CSP frame-ancestors o X-Frame-Options.
+- Evitar la exposición de archivos internos.
+- Deshabilitar el listado de directorios cuando el hosting lo permita.
+- No publicar archivos de configuración privados.
+- No publicar archivos temporales o copias de seguridad.
+
+## RNF-07. Dependencias
+
+- Revisar las dependencias utilizadas.
+- Evitar librerías innecesarias.
+- Verificar vulnerabilidades conocidas.
+- Utilizar versiones estables.
+- Mantener un archivo de dependencias cuando corresponda.
+- Revisar las actualizaciones antes de incorporarlas.
+
+## RNF-08. Protección de datos
+
+La primera versión no deberá recopilar información personal innecesaria.
+
+El sistema no almacenará:
+
+- Contraseñas.
+- Información bancaria.
+- Datos de tarjetas.
+- Documentos personales.
+- Información sensible de clientes.
+
+El carrito almacenado localmente contendrá únicamente la información necesaria para mantener la selección de productos.
+
+# 9. Arquitectura del sistema
+
+## 9.1. Arquitectura inicial
+
+Se implementará una arquitectura frontend modular sin backend ni base de datos.
+
+Componentes principales:
+
+**Interfaz de usuario:**
+- HTML5.
+- CSS3.
+- JavaScript ES6+.
+
+**Catálogo:**
+- Archivo JSON independiente.
+
+**Carrito:**
+- Módulo JavaScript.
+- Persistencia mediante localStorage.
+
+**Pedidos:**
+- Módulo de generación de mensajes.
+- Integración mediante WhatsApp Click to Chat.
+
+## 9.2. Escalabilidad futura
+
+La arquitectura deberá permitir incorporar posteriormente:
+
+- Backend.
+- API REST privada.
+- Base de datos MySQL.
+- Panel administrativo.
+- Gestión de productos.
+- Gestión de inventario.
+- Registro de usuarios.
+- Autenticación.
+- Historial de pedidos.
+- Gestión de clientes.
+- Pasarelas de pago.
+
+La lógica de presentación deberá mantenerse separada de la lógica de negocio y del acceso a los datos.
+
+Se recomienda implementar una capa de acceso al catálogo que permita sustituir posteriormente el origen JSON por una API sin modificar todos los componentes de la interfaz.
+
+# 10. Tecnologías
+
+Tecnologías previstas para la primera versión:
+
+| Tecnología | Uso |
+|---|---|
+| HTML5 | Estructura |
+| CSS3 | Diseño y responsividad |
+| JavaScript ES6+ | Lógica del sistema |
+| JSON | Almacenamiento inicial del catálogo |
+| localStorage | Persistencia del carrito |
+| Git | Control de versiones |
+| GitHub | Repositorio |
+| Netlify / Cloudflare Pages | Publicación |
+
+No se incorporarán frameworks ni dependencias adicionales sin una justificación técnica.
+
+# 11. Estructura del proyecto
+
+Se propone la siguiente organización:
+
+```text
+smart-tech-store/
+│
+├── index.html
+├── productos.html
+├── contacto.html
+├── nosotros.html
+├── 404.html
+│
+├── assets/
+│   ├── images/
+│   ├── icons/
+│   └── fonts/
+│
+├── css/
+│   ├── reset.css
+│   ├── variables.css
+│   ├── global.css
+│   ├── components.css
+│   └── responsive.css
+│
+├── js/
+│   ├── app.js
+│   ├── config.js
+│   │
+│   ├── modules/
+│   │   ├── catalog.js
+│   │   ├── cart.js
+│   │   ├── search.js
+│   │   └── whatsapp.js
+│   │
+│   └── utils/
+│       └── formatters.js
+│
+├── data/
+│   └── products.json
+│
+├── robots.txt
+├── sitemap.xml
+├── favicon.ico
+└── README.md
+```
+
+La estructura podrá modificarse si existe una justificación técnica, siempre que se mantenga la separación de responsabilidades y la organización modular.
+
+# 12. Formato de los productos
+
+Los productos deberán almacenarse inicialmente en un archivo JSON.
+
+Ejemplo de estructura:
+
+```json
+[
+  {
+    "id": "prod-001",
+    "name": "iPhone 13",
+    "slug": "iphone-13",
+    "description": "Smartphone Apple",
+    "price": 350.00,
+    "category": "iPhone",
+    "image": "/assets/images/iphone-13.webp",
+    "available": true,
+    "featured": true,
+    "specifications": []
+  }
+]
+```
+
+Requisitos:
+
+- Cada producto tendrá un identificador único.
+- Los precios deberán ser valores numéricos.
+- Las imágenes deberán tener rutas válidas.
+- Los productos deberán pertenecer a categorías existentes.
+- Los datos deberán validarse antes de utilizarse.
+- No se deberán duplicar identificadores.
+- Los productos agotados deberán identificarse correctamente.
+
+# 13. Gestión de precios y cálculos
+
+Todos los precios deberán manejarse en dólares estadounidenses (USD).
+
+Requisitos:
+
+- Utilizar dos decimales para presentar precios.
+- Evitar errores de precisión en operaciones monetarias.
+- Validar cantidades.
+- Calcular subtotales correctamente.
+- Calcular el total general.
+- Mostrar los valores de forma uniforme.
+
+Se deberá utilizar una estrategia de cálculo monetario consistente, preferiblemente trabajando internamente con centavos enteros para evitar errores de precisión de punto flotante.
+
+# 14. Pruebas y control de calidad
+
+Antes de publicar el sitio, se deberán realizar pruebas funcionales, visuales, de compatibilidad y seguridad.
+
+## 14.1. Pruebas funcionales
+
+- Verificar la carga del catálogo.
+- Verificar la búsqueda.
+- Verificar los filtros.
+- Verificar el ordenamiento.
+- Verificar la selección de productos.
+- Verificar la modificación de cantidades.
+- Verificar la eliminación de productos.
+- Verificar el cálculo de subtotales.
+- Verificar el cálculo del total.
+- Verificar la persistencia del carrito.
+- Verificar la generación del mensaje de WhatsApp.
+- Verificar la codificación correcta de caracteres especiales.
+- Verificar los enlaces de navegación.
+
+## 14.2. Pruebas de responsividad
+
+Comprobar:
+
+- Resolución de 320 px.
+- Resolución de 375 px.
+- Resolución de 430 px.
+- Resolución de 768 px.
+- Resolución de 1366 px.
+- Resolución de 1920 px.
+
+No deberán existir:
+
+- Desbordamientos horizontales.
+- Elementos superpuestos.
+- Textos ilegibles.
+- Imágenes deformadas.
+- Botones inaccesibles.
+- Contenido fuera del área visible.
+
+## 14.3. Pruebas de compatibilidad
+
+Verificar el funcionamiento en los navegadores establecidos.
+
+## 14.4. Pruebas de seguridad
+
+- Inspeccionar el código publicado.
+- Verificar que no existan credenciales privadas.
+- Revisar dependencias.
+- Comprobar HTTPS.
+- Comprobar encabezados de seguridad.
+- Verificar que el sistema no confíe en datos manipulados del navegador.
+- Revisar que no se ejecuten entradas no confiables.
+
+## 14.5. Pruebas SEO
+
+- Verificar títulos.
+- Verificar meta descriptions.
+- Verificar encabezados.
+- Verificar sitemap.xml.
+- Verificar robots.txt.
+- Verificar canonical.
+- Verificar datos estructurados.
+- Verificar enlaces internos.
+- Verificar atributos ALT.
+- Evaluar mediante Lighthouse.
+
+# 15. Criterios de aceptación
+
+El proyecto se considerará listo para su publicación cuando:
+
+1. Todas las páginas estén implementadas.
+2. El catálogo muestre correctamente los productos.
+3. Los precios coincidan con los datos proporcionados.
+4. La búsqueda y los filtros funcionen.
+5. El carrito permita modificar y eliminar productos.
+6. Los cálculos sean correctos.
+7. El carrito conserve su contenido al actualizar la página.
+8. WhatsApp abra correctamente con el pedido preparado.
+9. El diseño se adapte a todas las resoluciones de prueba.
+10. No existan errores críticos en la consola.
+11. Los enlaces internos funcionen correctamente.
+12. Se hayan implementado las medidas de seguridad previstas.
+13. Se hayan implementado las configuraciones SEO.
+14. El sitio funcione mediante HTTPS.
+15. Se hayan completado las pruebas de calidad.
+
+# 16. Fases de desarrollo
+
+## Fase 1. Diseño y estructura
+
+- Definir la identidad visual.
+- Crear la estructura HTML.
+- Implementar la navegación.
+- Diseñar la página de inicio.
+- Implementar el diseño responsivo.
+
+## Fase 2. Catálogo
+
+- Crear el archivo JSON.
+- Implementar la carga de productos.
+- Crear tarjetas de productos.
+- Implementar categorías.
+- Implementar búsqueda y filtros.
+- Crear páginas individuales.
+
+## Fase 3. Carrito y WhatsApp
+
+- Implementar el módulo del carrito.
+- Implementar localStorage.
+- Implementar cálculos.
+- Implementar validaciones.
+- Implementar generación del mensaje.
+- Integrar WhatsApp.
+
+## Fase 4. Optimización y publicación
+
+- Optimizar imágenes.
+- Implementar SEO.
+- Implementar encabezados de seguridad.
+- Ejecutar pruebas funcionales.
+- Ejecutar pruebas responsivas.
+- Ejecutar pruebas de rendimiento.
+- Publicar el sitio.
+- Verificar su funcionamiento en producción.
+
+# 17. Información y recursos proporcionados por el cliente
+
+Para iniciar el desarrollo se deberá disponer de:
+
+- Logotipo de SMART TECH STORE.
+- Lista completa de productos.
+- Fotografías individuales de los productos.
+- Nombre de cada producto.
+- Precio de venta.
+- Descripción.
+- Categoría.
+- Características técnicas, cuando correspondan.
+- Número comercial de WhatsApp.
+- Redes sociales.
+- Dirección del establecimiento, si corresponde.
+- Horarios de atención.
+- Información sobre promociones, si existen.
+
+# 18. Consideraciones finales
+
+El desarrollo de SMART TECH STORE deberá priorizar la calidad del código, la seguridad, la experiencia del usuario, el rendimiento y la escalabilidad.
+
+No se deberá considerar terminado el proyecto únicamente porque la interfaz visual esté completa. Todas las funcionalidades deberán probarse en diferentes dispositivos y navegadores.
+
+El código deberá mantenerse organizado, documentado y modular.
+
+Cualquier modificación deberá respetar la arquitectura establecida y evitar introducir dependencias innecesarias.
+
+La primera versión deberá ser completamente funcional sin necesidad de una base de datos o backend.
+
+El proyecto deberá quedar preparado para evolucionar hacia una plataforma de comercio electrónico más completa en futuras versiones.
+
+---
+
+**Fin del documento de requerimientos.**
+
+**SMART TECH STORE — Tu tecnología, en un solo lugar.**

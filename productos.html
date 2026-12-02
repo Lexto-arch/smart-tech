@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-SV">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110e">
+  <meta name="description" content="Explora el catálogo de SMART TECH STORE: celulares, iPhone, audio y tecnología en El Salvador.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Catálogo | SMART TECH STORE">
+  <meta property="og:description" content="Encuentra tu próximo dispositivo en SMART TECH STORE.">
+  <link rel="canonical" href="./productos.html">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Catálogo de productos | SMART TECH STORE</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="announcement">Tecnología que va contigo <span>·</span> Atención personalizada en El Salvador</div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SMART TECH STORE, inicio"><span class="brand-mark">ST</span><span class="brand-name">SMART TECH <strong>STORE</strong></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a><a class="active" href="productos.html">Productos</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a>
+      <button class="nav-cart" type="button" data-open-cart aria-label="Abrir carrito">Carrito <span class="cart-count" data-cart-count>0</span></button>
+    </nav>
+  </header>
+  <main id="contenido" class="catalog-page">
+    <section class="page-hero"><div class="page-hero-inner"><p class="eyebrow"><span class="eyebrow-line"></span> DESCUBRE SMART TECH</p><h1>Todo lo que te <span>conecta.</span></h1><p>Explora nuestra selección y encuentra ese dispositivo que estabas buscando.</p><div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span><span>Productos</span></div></div><span class="page-hero-mark" aria-hidden="true">ST</span></section>
+    <section class="section catalog-section">
+      <div class="catalog-toolbar">
+        <label class="search-field"><span aria-hidden="true">⌕</span><span class="visually-hidden">Buscar productos</span><input type="search" data-product-search placeholder="¿Qué estás buscando?" autocomplete="off"></label>
+        <label class="select-field"><span class="visually-hidden">Filtrar por categoría</span><select data-category-filter><option value="">Todas las categorías</option></select></label>
+        <label class="select-field"><span class="visually-hidden">Ordenar productos</span><select data-sort-filter><option value="featured">Destacados</option><option value="price-asc">Precio: menor a mayor</option><option value="price-desc">Precio: mayor a menor</option><option value="name">Nombre: A–Z</option></select></label>
+        <button class="filter-reset" type="button" data-reset-filters>Limpiar filtros <span aria-hidden="true">↺</span></button>
+      </div>
+      <div class="catalog-meta"><p data-results-count>Explora nuestro catálogo</p><span class="catalog-note">Precios y disponibilidad sujetos a confirmación.</span></div>
+      <div class="product-grid catalog-grid" data-catalog-products aria-live="polite"><p class="loading-state">Preparando nuestros productos…</p></div>
+      <div class="no-results" data-no-results hidden><span aria-hidden="true">⌕</span><h2>No encontramos resultados</h2><p>Prueba con otro nombre o restablece los filtros.</p><button class="button button-outline" type="button" data-reset-filters>Ver todos los productos</button></div>
+    </section>
+    <section class="catalog-help"><div><p class="eyebrow">¿NO SABES CUÁL ELEGIR?</p><h2>Estamos para ayudarte.</h2></div><a class="button button-gold" data-whatsapp-link href="contacto.html">Consultar por WhatsApp <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="site-footer"><div class="footer-main"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">ST</span><span class="brand-name">SMART TECH <strong>STORE</strong></span></a><p>Tu tecnología, en un solo lugar.</p></div><div class="footer-links"><strong>Explora</strong><a href="productos.html">Productos</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></div><div class="footer-links"><strong>¿Te ayudamos?</strong><a data-whatsapp-link href="contacto.html">Consulta por WhatsApp</a></div><a class="back-top" href="#contenido" aria-label="Volver arriba">↑</a></div><div class="footer-bottom"><span>© <span data-current-year></span> SMART TECH STORE</span><span>Tu tecnología, en un solo lugar.</span><span>EL SALVADOR · USD</span></div></footer>
+  <div class="cart-backdrop" data-cart-backdrop hidden></div>
+  <aside class="cart-drawer" data-cart-drawer aria-labelledby="cart-title" aria-hidden="true"><div class="cart-heading"><div><p class="eyebrow">TU SELECCIÓN</p><h2 id="cart-title">Tu carrito <span data-cart-count>0</span></h2></div><button class="icon-button" type="button" data-close-cart aria-label="Cerrar carrito">×</button></div><div class="cart-items" data-cart-items></div><div class="cart-empty" data-cart-empty><span aria-hidden="true">◇</span><h3>Tu carrito está esperando</h3><p>Explora el catálogo y guarda aquí tus productos favoritos.</p><a class="button button-outline" href="productos.html">Ir al catálogo</a></div><div class="cart-summary" data-cart-summary hidden><div class="cart-total"><span>Total</span><strong data-cart-total>$0.00</strong></div><p>El pedido se prepara en WhatsApp. El envío del mensaje requiere tu confirmación.</p><button class="button button-gold button-full" type="button" data-checkout>Realizar compra por WhatsApp <span aria-hidden="true">↗</span></button><button class="clear-cart" type="button" data-clear-cart>Vaciar carrito</button></div></aside>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="js/config.js" defer></script><script src="js/store.js" defer></script>
+</body>
+</html>
