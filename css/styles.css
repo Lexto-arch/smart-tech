@@ -34,15 +34,18 @@ img { display: block; max-width: 100%; }
 .announcement span { margin: 0 7px; }
 .site-header { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; width: min(100% - 64px, var(--content-width)); min-height: 82px; margin: auto; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-width: max-content; }
-.brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--gold); color: var(--gold); font: 800 13px var(--font-display); letter-spacing: -.08em; }
+.brand-mark { width: 44px; height: 44px; flex: 0 0 auto; border: 1px solid var(--gold); object-fit: cover; }
 .brand-name { color: #e9e7df; font: 700 12px var(--font-display); letter-spacing: .12em; }
 .brand-name strong { color: var(--gold); font-weight: 500; }
 .primary-nav { display: flex; align-items: center; gap: clamp(20px, 3.2vw, 46px); }
 .primary-nav > a { position: relative; color: #b6b5ad; font-size: 12px; transition: color .2s ease; }
 .primary-nav > a:hover, .primary-nav > a.active { color: var(--gold-bright); }
 .primary-nav > a.active::after { position: absolute; right: 0; bottom: -31px; left: 0; height: 1px; background: var(--gold); content: ""; }
-.nav-cart { display: inline-flex; align-items: center; gap: 10px; padding: 10px 0 10px 14px; border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--white); cursor: pointer; font-size: 12px; }
 .cart-count { display: inline-grid; min-width: 22px; height: 22px; padding: 0 5px; place-items: center; border-radius: 50%; background: var(--gold); color: #171710; font-size: 10px; font-weight: 700; }
+.cart-bubble { position: fixed; z-index: 20; right: 24px; bottom: 24px; display: inline-flex; min-height: 54px; align-items: center; gap: 11px; padding: 0 16px; border: 1px solid rgba(211, 180, 107, .72); border-radius: 999px; background: rgba(23, 24, 19, .96); box-shadow: 0 8px 26px rgba(0, 0, 0, .35); color: var(--white); cursor: pointer; font-size: 12px; font-weight: 600; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.cart-bubble:hover { transform: translateY(-2px); border-color: var(--gold-bright); background: #22231c; }
+.cart-bubble svg { width: 21px; height: 21px; color: var(--gold-bright); }
+.cart-bubble .cart-count { min-width: 23px; height: 23px; font-size: 11px; }
 .menu-toggle { display: none; }
 .hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 590px; overflow: hidden; border-bottom: 1px solid var(--line); }
 .hero-copy { z-index: 2; align-self: center; width: min(100%, 1240px); margin: 0 auto; padding: 30px 0 88px max(32px, calc((100vw - var(--content-width)) / 2)); }
@@ -262,7 +265,7 @@ img { display: block; max-width: 100%; }
 .cart-total strong { color: var(--gold-bright); font: 600 19px var(--font-display); }
 .cart-summary > p { color: var(--muted); font-size: 9px; line-height: 1.6; }
 .clear-cart { display: block; margin: 13px auto 0; padding: 5px; border: 0; background: transparent; color: #a7a69d; cursor: pointer; font-size: 9px; text-decoration: underline; }
-.toast { position: fixed; z-index: 40; right: 22px; bottom: 22px; max-width: min(350px, calc(100vw - 44px)); padding: 13px 17px; border: 1px solid rgba(211, 180, 107, .4); background: #22231c; color: var(--white); font-size: 11px; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .2s ease, transform .2s ease; }
+.toast { position: fixed; z-index: 40; right: 22px; bottom: 90px; max-width: min(350px, calc(100vw - 44px)); padding: 13px 17px; border: 1px solid rgba(211, 180, 107, .4); background: #22231c; color: var(--white); font-size: 11px; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .2s ease, transform .2s ease; }
 .toast.is-visible { opacity: 1; transform: translateY(0); }
 
 @media (min-width: 1500px) {
@@ -284,7 +287,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 700px) {
   .announcement { font-size: 8px; letter-spacing: .07em; }
   .site-header { width: calc(100% - 36px); min-height: 68px; }
-  .brand-mark { width: 31px; height: 31px; font-size: 11px; }
+  .brand-mark { width: 38px; height: 38px; }
   .brand-name { font-size: 10px; }
   .menu-toggle { display: grid; width: 39px; height: 39px; align-content: center; gap: 6px; justify-items: center; border: 1px solid var(--line); background: transparent; }
   .menu-toggle span { width: 16px; height: 1px; background: var(--gold); }
@@ -292,7 +295,10 @@ img { display: block; max-width: 100%; }
   .primary-nav.is-open { display: flex; flex-direction: column; }
   .primary-nav > a { padding: 12px 0; }
   .primary-nav > a.active::after { right: auto; bottom: 6px; width: 20px; }
-  .nav-cart { justify-content: flex-start; margin-top: 5px; padding: 11px 0; border-top: 1px solid var(--line); border-left: 0; }
+  .cart-bubble { right: 16px; bottom: 17px; width: 52px; height: 52px; min-height: 52px; justify-content: center; padding: 0; }
+  .cart-bubble > span:not(.cart-count) { display: none; }
+  .cart-bubble .cart-count { position: absolute; top: -5px; right: -5px; border: 2px solid var(--bg); }
+  .toast { right: 16px; bottom: 78px; }
   .hero { display: flex; min-height: 0; flex-direction: column; }
   .hero-copy { width: 100%; padding: 47px 24px 5px; }
   .hero h1 { font-size: clamp(48px, 12vw, 69px); }
